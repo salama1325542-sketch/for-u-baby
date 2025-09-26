@@ -1,0 +1,30 @@
+doctype html
+html(lang="ar" dir="rtl")
+head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+body
+    header
+        nav.navbar
+            .nav-brand
+                h1.logo 
+                    span.logo-L L
+                    | project
+            .nav-links
+                if user
+                    span.welcome مرحباً, #{user.username}!
+                    a(href="/servers/dashboard") لوحة التحكم
+                    a(href="/auth/logout") تسجيل الخروج
+                else
+                    a(href="/auth/login") تسجيل الدخول
+                    a(href="/auth/register") إنشاء حساب
+
+    main.container
+        block content
+
+    footer.footer
+        p &copy; 2024 Project L. جميع الحقوق محفوظة.
+
+    script(src="/js/main.js")

@@ -1,0 +1,89 @@
+extends layouts/main
+
+block content
+    section.charge-section
+        .container
+            h1 شحن الرصيد
+            if error
+                .error-message= error
+
+            .charge-info
+                h2 رصيدك الحالي: #{user.tokens} Tokens
+                p كل 1 Token = 1 جنيه مصري (سعر افتراضي)
+
+            .charge-options
+                h2 اختر المبلغ المطلوب
+                form.charge-form(action="/payment/charge" method="POST")
+                    .amount-options
+                        each amount in [10, 20, 50, 100, 200]
+                            label.amount-option
+                                input(type="radio" name="amount" value=amount required)
+                                .amount-card
+                                    h3 #{amount} Tokens
+                                    p #{amount} جنيه
+
+                    .custom-amount
+                        h3 أو أدخل مبلغ مخصص
+                        input(type="number" name="amount" placeholder="أدخل المبلغ" min="1" max="1000")
+
+                    button.btn.btn-primary(type="submit") شحن الرصيد
+
+    style.
+        .charge-section {
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .charge-info {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .charge-options {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .amount-option input {
+            display: none;
+        }
+        .amount-option input:checked + .amount-card {
+            border-color: var(--primary-blue);
+            background: var(--light-blue);
+        }
+        .amount-card {
+            background: var(--gray-100);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .amount-card:hover {
+            border-color: var(--primary-blue);
+        }
+        .amount-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--gray-800);
+        }
+        .custom-amount {
+            margin-bottom: 2rem;
+        }
+        .custom-amount input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+        }

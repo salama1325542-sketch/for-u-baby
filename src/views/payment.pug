@@ -1,0 +1,86 @@
+extends layouts/main
+
+block content
+    section.payment-section
+        .container
+            h1 إتمام الدفع
+            if error
+                .error-message= error
+
+            .payment-summary
+                h2 ملخص الطلب
+                .order-details
+                    p اسم السيرفر: #{server.name}
+                    p الذاكرة: #{server.specifications.ram} GB
+                    p عدد اللاعبين: #{server.specifications.players}
+                    p النسخة: #{server.specifications.version}
+                    p الإضافات: #{server.specifications.mods ? 'مفعلة' : 'غير مفعلة'}
+                    .total
+                        h3 المبلغ الإجمالي: 10 Tokens
+
+            .payment-methods
+                h2 طرق الدفع
+                .method-cards
+                    .method-card
+                        h3 💳 الدفع المباشر
+                        p الدفع باستخدام رصيدك الحالي من Tokens
+                        if user.tokens >= 10
+                            p رصيدك الحالي: #{user.tokens} Tokens
+                            form(action="/payment/process" method="POST")
+                                input(type="hidden" name="serverId" value=server._id)
+                                button.btn.btn-primary(type="submit") دفع 10 Tokens
+                        else
+                            p.error رصيدك غير كافي. يرجى شحن الرصيد.
+                            a.btn.btn-secondary(href="/payment/charge") شحن الرصيد
+
+                    .method-card
+                        h3 🪙 شحن ثم الدفع
+                        p شحن الرصيد أولاً ثم الدفع
+                        p رصيدك الحالي: #{user.tokens} Tokens
+                        a.btn.btn-secondary(href="/payment/charge") شحن الرصيد أولاً
+
+    style.
+        .payment-section {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .payment-summary, .payment-methods {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        .order-details p {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .total {
+            border-top: 2px solid var(--primary-blue);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        .method-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .method-card {
+            background: var(--gray-100);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            text-align: center;
+        }
+        .method-card h3 {
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+        .method-card p {
+            margin-bottom: 1rem;
+        }
+        .error {
+            color: #dc2626;
+            font-weight: bold;
+        }

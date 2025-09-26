@@ -1,0 +1,91 @@
+extends layouts/main
+
+block content
+    section.games-section
+        .container
+            h1.games-title اختر لعبتك
+            .games-grid
+                .game-card.minecraft-card
+                    .game-icon 🎮
+                    h2.game-name Minecraft
+                    p.game-description استضف سيرفر ماينكرافت مع أصدقائك
+                    .game-features
+                        span.feature ⚡ سريع
+                        span.feature 🛡️ آمن
+                        span.feature 🔧 سهل الإعداد
+                    a.btn.btn-primary(href="/servers/setup/minecraft") اختر Minecraft
+
+                .game-card.coming-soon
+                    .game-icon ❓
+                    h2.game-name ألعاب قريباً
+                    p.game-description نحن نعمل على إضافة المزيد من الألعاب
+                    .game-features
+                        span.feature قريباً
+                        span.feature قريباً
+                        span.feature قريباً
+                    button.btn.btn-secondary(disabled) قريباً
+
+    style.
+        .games-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        .games-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--gray-800);
+        }
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .game-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-blue);
+        }
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .game-name {
+            font-size: 2rem;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+        }
+        .game-description {
+            color: var(--gray-800);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        .game-features {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .feature {
+            background: var(--light-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .coming-soon {
+            opacity: 0.7;
+            background: #f8fafc;
+        }

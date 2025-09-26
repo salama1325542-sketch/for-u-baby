@@ -1,0 +1,28 @@
+extends layouts/main
+
+block content
+    section.hero
+        .hero-content
+            h1.hero-title استضف سيرفر 
+                span.minecraft Minecraft 
+                | بسهولة
+            p.hero-subtitle أفضل منصة لاستضافة سيرفرات الألعاب بتقنية عالية وأسعار مناسبة
+            if !user
+                .hero-buttons
+                    a.btn.btn-primary(href="/auth/register") ابدأ الآن
+                    a.btn.btn-secondary(href="/auth/login") تسجيل الدخول
+            else
+                .hero-buttons
+                    a.btn.btn-primary(href="/servers/games") إنشاء سيرفر جديد
+
+    section.features
+        .feature-grid
+            .feature-card
+                h3 ⚡ سريع وسهل
+                p إعداد سيرفر في دقائق معدودة
+            .feature-card
+                h3 🛡️ آمن ومستقر
+                p uptime 99.9% مع مراقبة مستمرة
+            .feature-card
+                h3 💎 دعم فني
+                p دعم فني متاح 24/7

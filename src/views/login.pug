@@ -1,0 +1,19 @@
+extends layouts/main
+
+block content
+    section.auth-section
+        .auth-container
+            h1 تسجيل الدخول
+            if error
+                .error-message= error
+            form.auth-form(action="/auth/login" method="POST")
+                .form-group
+                    label(for="email") البريد الإلكتروني
+                    input(type="email" id="email" name="email" required)
+                .form-group
+                    label(for="password") كلمة المرور
+                    input(type="password" id="password" name="password" required)
+                button.btn.btn-primary(type="submit") تسجيل الدخول
+            p.auth-link
+                | لا تملك حساباً؟ 
+                a(href="/auth/register") أنشئ حساب هنا
